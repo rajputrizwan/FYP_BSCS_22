@@ -380,44 +380,25 @@ This starts:
 
 ## 🚀 Usage
 
-### Running Locally (Windows — Batch Scripts)
+### Running Locally
 
-Use the provided batch scripts on Windows to start services in order:
-
-```bat
-:: Step 1 – Start the Python engagement analysis service
-START_1_PYTHON_SERVICE.bat
-
-:: Step 2 – Start the Node.js backend
-START_2_BACKEND.bat
-
-:: Step 3 – Start the React frontend
-START_3_FRONTEND.bat
-```
-
-### Running Manually (All Platforms)
-
-Open three separate terminals:
+Open three separate terminals and start each service:
 
 ```bash
 # Terminal 1 — Backend
 cd intervau-ai-backend
 npm run dev
+# Server runs on http://localhost:5000
 
 # Terminal 2 — Frontend
 cd intervau-ai-frontend
 npm run dev
+# App runs on http://localhost:5173
 
 # Terminal 3 — Python Engagement Service
 cd engagement_analysis/fastapi_service
 uvicorn main:app --port 8000 --reload
-```
-
-### Smoke Test
-
-```powershell
-# Run the full integration smoke test (PowerShell)
-.\SMOKE_TEST_ENGAGEMENT.ps1
+# Service runs on http://localhost:8000
 ```
 
 ### Backend Tests
@@ -493,11 +474,8 @@ FYP_BSCS_22/
 │
 ├── docker-compose.yml               # Full-stack Docker orchestration
 ├── requirements.txt                 # Root Python dependencies
-├── SETUP_AND_START_PYTHON.bat       # Windows setup helper
-├── START_1_PYTHON_SERVICE.bat
-├── START_2_BACKEND.bat
-├── START_3_FRONTEND.bat
-└── SMOKE_TEST_ENGAGEMENT.ps1        # Integration smoke test
+├── sample-resume.txt                # Sample resume for testing
+└── test-auth.js                     # Auth integration test helper
 ```
 
 ---
